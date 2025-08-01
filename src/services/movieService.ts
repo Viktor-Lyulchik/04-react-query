@@ -3,9 +3,13 @@ import type { Movie } from '../types/movie';
 
 interface MoviesHttpResponse {
   results: Movie[];
+  total_pages: number;
 }
 
-export const fetchMovies = async (query: string): Promise<Movie[]> => {
+export const fetchMovies = async (
+  query: string,
+  page: number
+): Promise<MoviesHttpResponse> => {
   const myKey = import.meta.env.VITE_TMDB_TOKEN;
 
   const response = await axios.get<MoviesHttpResponse>(
@@ -15,7 +19,7 @@ export const fetchMovies = async (query: string): Promise<Movie[]> => {
         query: query,
         include_adult: false,
         language: 'en-US',
-        page: 1,
+        page: page,
       },
       headers: {
         Authorization: `Bearer ${myKey}`,
@@ -23,5 +27,5 @@ export const fetchMovies = async (query: string): Promise<Movie[]> => {
     }
   );
 
-  return response.data.results;
+  return response.data;
 };
